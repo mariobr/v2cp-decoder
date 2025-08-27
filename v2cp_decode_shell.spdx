@@ -1,0 +1,107 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+Name: v2cp-decoder-shell-script
+DocumentNamespace: https://github.com/nickdothutton/v2cp-decoder/v1.0.0
+Creator: Tool: claude-code
+Created: 2025-08-27T00:00:00Z
+
+# Package Information
+PackageName: v2cp-decoder-shell
+SPDXID: SPDXRef-Package-v2cp-decoder-shell
+PackageVersion: 1.0.0
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: true
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: Shell script to decode v2cp files by extracting and base64 decoding XML content with security checks
+
+# Main Script File
+FileName: ./v2cp_decode.sh
+SPDXID: SPDXRef-File-v2cp-decode-sh
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: SOURCE
+
+# Documentation Files
+FileName: ./README.md
+SPDXID: SPDXRef-File-README
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: DOCUMENTATION
+
+FileName: ./sample.v2cp
+SPDXID: SPDXRef-File-sample-v2cp
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: OTHER
+
+# External Dependencies - POSIX Shell
+PackageName: posix-shell
+SPDXID: SPDXRef-Package-posix-shell
+PackageVersion: NOASSERTION
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: POSIX-compliant shell interpreter
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:posix:shell:*:*:*:*:*:*:*:*
+
+# External Dependencies - GNU Coreutils (sed, base64, tr)
+PackageName: gnu-coreutils
+SPDXID: SPDXRef-Package-gnu-coreutils
+PackageVersion: NOASSERTION
+PackageSupplier: Organization: Free Software Foundation
+PackageDownloadLocation: https://www.gnu.org/software/coreutils/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-3.0-or-later
+PackageLicenseDeclared: GPL-3.0-or-later
+PackageCopyrightText: Copyright (C) Free Software Foundation, Inc.
+PackageDescription: GNU Core Utilities including sed, base64, tr commands
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:gnu:coreutils:*:*:*:*:*:*:*:*
+
+# External Dependencies - GNU AWK
+PackageName: gawk
+SPDXID: SPDXRef-Package-gawk
+PackageVersion: NOASSERTION
+PackageSupplier: Organization: Free Software Foundation
+PackageDownloadLocation: https://www.gnu.org/software/gawk/
+FilesAnalyzed: false
+PackageLicenseConcluded: GPL-3.0-or-later
+PackageLicenseDeclared: GPL-3.0-or-later
+PackageCopyrightText: Copyright (C) Free Software Foundation, Inc.
+PackageDescription: GNU AWK pattern scanning and processing language
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:gnu:gawk:*:*:*:*:*:*:*:*
+
+# External Dependencies - Info-ZIP Unzip
+PackageName: info-zip-unzip
+SPDXID: SPDXRef-Package-info-zip-unzip
+PackageVersion: NOASSERTION
+PackageSupplier: Organization: Info-ZIP
+PackageDownloadLocation: http://www.info-zip.org/
+FilesAnalyzed: false
+PackageLicenseConcluded: Info-ZIP
+PackageLicenseDeclared: Info-ZIP
+PackageCopyrightText: Copyright (c) Info-ZIP
+PackageDescription: Info-ZIP's unzip utility for extracting ZIP archives (optional dependency)
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:info-zip:unzip:*:*:*:*:*:*:*:*
+
+# Relationships
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-v2cp-decoder-shell
+Relationship: SPDXRef-Package-v2cp-decoder-shell CONTAINS SPDXRef-File-v2cp-decode-sh
+Relationship: SPDXRef-Package-v2cp-decoder-shell CONTAINS SPDXRef-File-README
+Relationship: SPDXRef-Package-v2cp-decoder-shell CONTAINS SPDXRef-File-sample-v2cp
+Relationship: SPDXRef-Package-v2cp-decoder-shell DEPENDS_ON SPDXRef-Package-posix-shell
+Relationship: SPDXRef-Package-v2cp-decoder-shell DEPENDS_ON SPDXRef-Package-gnu-coreutils
+Relationship: SPDXRef-Package-v2cp-decoder-shell DEPENDS_ON SPDXRef-Package-gawk
+Relationship: SPDXRef-Package-v2cp-decoder-shell OPTIONAL_DEPENDENCY_OF SPDXRef-Package-info-zip-unzip

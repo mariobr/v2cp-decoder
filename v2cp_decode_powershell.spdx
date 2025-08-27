@@ -1,0 +1,121 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+Name: v2cp-decoder-powershell-script
+DocumentNamespace: https://github.com/nickdothutton/v2cp-decoder/v1.0.0
+Creator: Tool: claude-code
+Created: 2025-08-27T00:00:00Z
+
+# Package Information
+PackageName: v2cp-decoder-powershell
+SPDXID: SPDXRef-Package-v2cp-decoder-powershell
+PackageVersion: 1.0.0
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: true
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: PowerShell script to decode v2cp files by extracting and base64 decoding XML content with security checks
+
+# Main Script File
+FileName: ./v2cp_decode.ps1
+SPDXID: SPDXRef-File-v2cp-decode-ps1
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: SOURCE
+
+# Documentation Files
+FileName: ./README.md
+SPDXID: SPDXRef-File-README
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: DOCUMENTATION
+
+FileName: ./sample.v2cp
+SPDXID: SPDXRef-File-sample-v2cp
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: OTHER
+
+# External Dependencies - PowerShell Core
+PackageName: powershell-core
+SPDXID: SPDXRef-Package-powershell-core
+PackageVersion: 6.0.0
+PackageSupplier: Organization: Microsoft Corporation
+PackageDownloadLocation: https://github.com/PowerShell/PowerShell
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: Copyright (c) Microsoft Corporation
+PackageDescription: PowerShell Core cross-platform automation and configuration tool
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:microsoft:powershell_core:*:*:*:*:*:*:*:*
+
+# External Dependencies - .NET Runtime
+PackageName: dotnet-runtime
+SPDXID: SPDXRef-Package-dotnet-runtime
+PackageVersion: 6.0.0
+PackageSupplier: Organization: Microsoft Corporation
+PackageDownloadLocation: https://github.com/dotnet/core
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: Copyright (c) .NET Foundation and Contributors
+PackageDescription: .NET Runtime environment providing System.Convert and System.IO classes
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:microsoft:.net:*:*:*:*:*:*:*:*
+
+# External Dependencies - .NET System.IO.Compression
+PackageName: system-io-compression
+SPDXID: SPDXRef-Package-system-io-compression
+PackageVersion: NOASSERTION
+PackageSupplier: Organization: Microsoft Corporation
+PackageDownloadLocation: https://www.nuget.org/packages/System.IO.Compression/
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: Copyright (c) .NET Foundation and Contributors
+PackageDescription: .NET System.IO.Compression library for ZIP file analysis
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:microsoft:system.io.compression:*:*:*:*:*:*:*:*
+
+# External Dependencies - .NET System.Text.RegularExpressions
+PackageName: system-text-regularexpressions
+SPDXID: SPDXRef-Package-system-text-regularexpressions
+PackageVersion: NOASSERTION
+PackageSupplier: Organization: Microsoft Corporation
+PackageDownloadLocation: https://www.nuget.org/packages/System.Text.RegularExpressions/
+FilesAnalyzed: false
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: MIT
+PackageCopyrightText: Copyright (c) .NET Foundation and Contributors
+PackageDescription: .NET System.Text.RegularExpressions library for XML parsing
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:microsoft:system.text.regularexpressions:*:*:*:*:*:*:*:*
+
+# External Dependencies - Windows PowerShell (Alternative Runtime)
+PackageName: windows-powershell
+SPDXID: SPDXRef-Package-windows-powershell
+PackageVersion: 5.1.0
+PackageSupplier: Organization: Microsoft Corporation
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: Copyright (c) Microsoft Corporation
+PackageDescription: Windows PowerShell 5.1 (alternative to PowerShell Core)
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:microsoft:powershell:*:*:*:*:*:windows:*:*
+
+# Relationships
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-v2cp-decoder-powershell
+Relationship: SPDXRef-Package-v2cp-decoder-powershell CONTAINS SPDXRef-File-v2cp-decode-ps1
+Relationship: SPDXRef-Package-v2cp-decoder-powershell CONTAINS SPDXRef-File-README
+Relationship: SPDXRef-Package-v2cp-decoder-powershell CONTAINS SPDXRef-File-sample-v2cp
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-powershell-core
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-dotnet-runtime
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-system-io-compression
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-system-text-regularexpressions
+Relationship: SPDXRef-Package-v2cp-decoder-powershell ALTERNATIVE_DEPENDENCY_OF SPDXRef-Package-windows-powershell

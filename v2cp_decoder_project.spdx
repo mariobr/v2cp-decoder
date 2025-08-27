@@ -1,0 +1,173 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+Name: v2cp-decoder-project
+DocumentNamespace: https://github.com/nickdothutton/v2cp-decoder/v1.0.0
+Creator: Tool: claude-code
+Created: 2025-08-27T00:00:00Z
+
+# Master Package Information
+PackageName: v2cp-decoder-suite
+SPDXID: SPDXRef-Package-v2cp-decoder-suite
+PackageVersion: 1.0.0
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: true
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: Complete v2cp decoder suite with shell and PowerShell implementations
+
+# Shell Script Component
+PackageName: v2cp-decoder-shell
+SPDXID: SPDXRef-Package-v2cp-decoder-shell
+PackageVersion: 1.0.0
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: Shell script implementation of v2cp decoder
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:v2cp-decoder:shell-script:1.0.0:*:*:*:*:*:*:*
+
+# PowerShell Script Component
+PackageName: v2cp-decoder-powershell
+SPDXID: SPDXRef-Package-v2cp-decoder-powershell
+PackageVersion: 1.0.0
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: PowerShell implementation of v2cp decoder
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:v2cp-decoder:powershell-script:1.0.0:*:*:*:*:*:*:*
+
+# Project Files
+FileName: ./v2cp_decode.sh
+SPDXID: SPDXRef-File-shell-script
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: SOURCE
+FileComment: POSIX shell script implementation with configurable safety checks
+
+FileName: ./v2cp_decode.ps1
+SPDXID: SPDXRef-File-powershell-script
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: SOURCE
+FileComment: PowerShell script implementation with configurable safety checks
+
+FileName: ./README.md
+SPDXID: SPDXRef-File-documentation
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: DOCUMENTATION
+FileComment: Complete documentation covering both implementations
+
+FileName: ./sample.v2cp
+SPDXID: SPDXRef-File-test-sample
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+FileType: OTHER
+FileComment: Sample v2cp file for testing both scripts
+
+FileName: ./v2cp_decode_shell.spdx
+SPDXID: SPDXRef-File-shell-sbom
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: CC0-1.0
+LicenseInfoInFile: CC0-1.0
+FileCopyrightText: NOASSERTION
+FileType: SPDX
+FileComment: SPDX SBOM for shell script component
+
+FileName: ./v2cp_decode_powershell.spdx
+SPDXID: SPDXRef-File-powershell-sbom
+FileChecksum: SHA1: NOASSERTION
+LicenseConcluded: CC0-1.0
+LicenseInfoInFile: CC0-1.0
+FileCopyrightText: NOASSERTION
+FileType: SPDX
+FileComment: SPDX SBOM for PowerShell script component
+
+# Common Dependencies - XML Processing
+PackageName: xml-processing-capability
+SPDXID: SPDXRef-Package-xml-processing
+PackageVersion: NOASSERTION
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: XML parsing and processing capability (provided by different implementations)
+
+# Common Dependencies - Base64 Encoding/Decoding
+PackageName: base64-codec-capability
+SPDXID: SPDXRef-Package-base64-codec
+PackageVersion: NOASSERTION
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: Base64 encoding and decoding capability (provided by different implementations)
+
+# Common Dependencies - ZIP Archive Analysis
+PackageName: zip-analysis-capability
+SPDXID: SPDXRef-Package-zip-analysis
+PackageVersion: NOASSERTION
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: ZIP archive analysis capability for security checks (provided by different implementations)
+
+# Security Features Package
+PackageName: zip-bomb-protection
+SPDXID: SPDXRef-Package-zip-bomb-protection
+PackageVersion: 1.0.0
+PackageSupplier: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDescription: Configurable zip bomb protection with file count and size limits
+
+# Relationships
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-v2cp-decoder-suite
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-Package-v2cp-decoder-shell
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-Package-v2cp-decoder-powershell
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-File-shell-script
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-File-powershell-script
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-File-documentation
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-File-test-sample
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-File-shell-sbom
+Relationship: SPDXRef-Package-v2cp-decoder-suite CONTAINS SPDXRef-File-powershell-sbom
+
+# Functional Dependencies
+Relationship: SPDXRef-Package-v2cp-decoder-shell DEPENDS_ON SPDXRef-Package-xml-processing
+Relationship: SPDXRef-Package-v2cp-decoder-shell DEPENDS_ON SPDXRef-Package-base64-codec
+Relationship: SPDXRef-Package-v2cp-decoder-shell OPTIONAL_DEPENDENCY_OF SPDXRef-Package-zip-analysis
+Relationship: SPDXRef-Package-v2cp-decoder-shell CONTAINS SPDXRef-Package-zip-bomb-protection
+
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-xml-processing
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-base64-codec
+Relationship: SPDXRef-Package-v2cp-decoder-powershell DEPENDS_ON SPDXRef-Package-zip-analysis
+Relationship: SPDXRef-Package-v2cp-decoder-powershell CONTAINS SPDXRef-Package-zip-bomb-protection
+
+# Alternative Implementation Relationship
+Relationship: SPDXRef-Package-v2cp-decoder-shell ALTERNATIVE_OF SPDXRef-Package-v2cp-decoder-powershell
