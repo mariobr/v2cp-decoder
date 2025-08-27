@@ -90,6 +90,7 @@ Both scripts follow the same logic with platform-appropriate implementations:
    - Analyzes ZIP file contents for potential security risks
    - Warns if ZIP contains more than 1000 files (potential zip bomb)
    - Warns if uncompressed size exceeds 10MB (potential zip bomb)
+   - Validates ZIP contains expected .v2c files
    - Requires user confirmation to proceed with suspicious files
 
 5. **Error Handling**:
@@ -116,6 +117,7 @@ Both scripts follow the same logic with platform-appropriate implementations:
    - Uses .NET System.IO.Compression to analyze ZIP contents
    - Warns if ZIP contains more than 1000 files (potential zip bomb)
    - Warns if uncompressed size exceeds 10MB (potential zip bomb)
+   - Validates ZIP contains expected .v2c files
    - Requires user confirmation to proceed with suspicious files
 
 5. **Error Handling**:
@@ -149,6 +151,11 @@ Both scripts include built-in security checks to protect against malicious ZIP f
 - **Default Threshold**: 10MB uncompressed size
 - **Purpose**: Detect ZIP files that expand to unusually large sizes
 - **Action**: Prompts user for confirmation before proceeding
+
+### Content Validation Check
+- **Purpose**: Verify ZIP contains expected .v2c files
+- **Validation**: Checks for at least one file with .v2c extension
+- **Action**: Prompts user for confirmation if no .v2c files found
 
 ### Configurable Thresholds
 You can customize the safety thresholds by editing the constants at the top of each script:
@@ -196,6 +203,7 @@ Both scripts will exit with an error in the following cases:
 - Base64 decoding fails (invalid base64 data)
 - File I/O errors
 - User declines to proceed when safety warnings are triggered
+- User declines to proceed when no .v2c files are found
 
 ## Testing
 

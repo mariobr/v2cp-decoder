@@ -122,6 +122,20 @@ try {
                 }
                 Write-Host "Proceeding with large file..."
             }
+            
+            # Check if ZIP contains at least one .v2c file
+            $v2cFiles = $zipArchive.Entries | Where-Object { $_.Name -match '\.v2c$' }
+            if ($v2cFiles.Count -eq 0) {
+                Write-Warning "ZIP file does not contain any files with .v2c extension."
+                Write-Warning "This file is unlikely to be useful as it appears to lack expected content."
+                $response = Read-Host "Do you want to proceed anyway? [y/N]"
+                if ($response -notmatch '^[yY]([eE][sS])?$') {
+                    Write-Host "Operation cancelled by user."
+                    Remove-Item $OutputFile -Force -ErrorAction SilentlyContinue
+                    exit 1
+                }
+                Write-Host "Proceeding without .v2c files..."
+            }
         }
         finally {
             $zipArchive.Dispose()

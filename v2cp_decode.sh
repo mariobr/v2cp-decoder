@@ -110,6 +110,25 @@ if command -v unzip > /dev/null 2>&1; then
                 ;;
         esac
     fi
+
+    # Check if ZIP contains at least one .v2c file
+    V2C_COUNT=$(unzip -l "$OUTPUT_FILE" 2>/dev/null | grep -c '\.v2c$')
+    if [ "$V2C_COUNT" -eq 0 ]; then
+        echo "WARNING: ZIP file does not contain any files with .v2c extension."
+        echo "This file is unlikely to be useful as it appears to lack expected content."
+        printf "Do you want to proceed anyway? [y/N]: "
+        read -r RESPONSE
+        case "$RESPONSE" in
+            [yY]|[yY][eE][sS])
+                echo "Proceeding without .v2c files..."
+                ;;
+            *)
+                echo "Operation cancelled by user."
+                rm -f "$OUTPUT_FILE"
+                exit 1
+                ;;
+        esac
+    fi
 else
     echo "Warning: unzip command not found - skipping safety checks"
 fi
