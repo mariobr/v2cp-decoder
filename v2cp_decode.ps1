@@ -1,9 +1,5 @@
 #!/usr/bin/env pwsh
 
-# Safety configuration - modify these values to adjust security thresholds
-$MAX_FILES = 1000               # Maximum number of files allowed in ZIP archive (count)
-$MAX_SIZE_BYTES = 10 * 1024 * 1024  # Maximum uncompressed size allowed (bytes) - 10MB default
-
 <#
 .SYNOPSIS
     Decode v2cp files by extracting and base64 decoding content between XML tags.
@@ -34,6 +30,10 @@ param(
     [string]$OutputFile
 )
 
+# Safety configuration - modify these values to adjust security thresholds
+$MAX_FILES = 1000               # Maximum number of files allowed in ZIP archive (count)
+$MAX_SIZE_BYTES = 10 * 1024 * 1024  # Maximum uncompressed size allowed (bytes) - 10MB default
+
 function Show-Usage {
     Write-Host "Usage: .\v2cp_decode.ps1 input.v2cp output.zip"
     Write-Host "  input.v2cp  - Input XML file containing base64 encoded data between <v2cp> tags"
@@ -42,13 +42,13 @@ function Show-Usage {
 }
 
 # Check input file extension
-if (-not $InputFile.EndsWith('.v2cp')) {
+if (-not [string]::Equals([System.IO.Path]::GetExtension($InputFile), '.v2cp', [System.StringComparison]::OrdinalIgnoreCase)) {
     Write-Error "Error: Input file must have .v2cp extension"
     exit 1
 }
 
 # Check output file extension
-if (-not $OutputFile.EndsWith('.zip')) {
+if (-not [string]::Equals([System.IO.Path]::GetExtension($OutputFile), '.zip', [System.StringComparison]::OrdinalIgnoreCase)) {
     Write-Error "Error: Output file must have .zip extension"
     exit 1
 }
